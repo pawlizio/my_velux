@@ -48,7 +48,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         manufacturer="Velux",
         name=entry.unique_id,
         model="KLF200",
-        hw_version=pyvlx.klf200.version.hardwareversion,
+        hw_version=str(pyvlx.klf200.version.hardwareversion),
         sw_version=pyvlx.klf200.version.softwareversion,
     )
 
