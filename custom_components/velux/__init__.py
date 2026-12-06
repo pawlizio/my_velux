@@ -41,7 +41,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         connections = {(dr.CONNECTION_NETWORK_MAC, mac_address)}
 
     device_registry = dr.async_get(hass)
-    device_registry.async_get_or_create(
+    bridge_device = device_registry.async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, str(entry.unique_id))},
         connections=connections,
@@ -51,6 +51,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hw_version=str(pyvlx.klf200.version.hardwareversion),
         sw_version=pyvlx.klf200.version.softwareversion,
     )
+
+    entry.runtime_data = {"velux_bridge_device_id": bridge_device.id}
 
     # Load nodes (devices) and scenes from API
     await pyvlx.load_nodes()
