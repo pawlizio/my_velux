@@ -7,6 +7,7 @@ from homeassistant.helpers.entity import Entity
 from pyvlx import Node
 
 from .const import DOMAIN
+from .device_compat import bridge_device_info
 
 
 class VeluxNodeEntity(Entity):
@@ -26,7 +27,7 @@ class VeluxNodeEntity(Entity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self.node.node_id))},
             name=self._attr_name,
-            via_device=(DOMAIN, str(entry.unique_id)),
+            **bridge_device_info(entry),
         )
 
     @callback

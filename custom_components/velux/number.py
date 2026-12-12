@@ -14,6 +14,7 @@ from pyvlx import PyVLX
 from pyvlx.opening_device import Blind, DualRollerShutter, OpeningDevice
 
 from .const import DOMAIN
+from .device_compat import bridge_device_info
 
 PARALLEL_UPDATES = 1
 
@@ -52,7 +53,7 @@ class VeluxOpenOrientation(RestoreNumber):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self.node.node_id))},
             name=self.node.name,
-            via_device=(DOMAIN, str(entry.unique_id)),
+            **bridge_device_info(entry),
         )
 
     async def async_set_native_value(self, value: float) -> None:
@@ -91,7 +92,7 @@ class VeluxCloseOrientation(RestoreNumber):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self.node.node_id))},
             name=self.node.name,
-            via_device=(DOMAIN, str(entry.unique_id)),
+            **bridge_device_info(entry),
         )
 
     async def async_set_native_value(self, value: float) -> None:
@@ -130,7 +131,7 @@ class VeluxDefaultVelocity(RestoreNumber):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self.node.node_id))},
             name=self.node.name,
-            via_device=(DOMAIN, str(entry.unique_id)),
+            **bridge_device_info(entry),
         )
 
     async def async_set_native_value(self, value: float) -> None:
